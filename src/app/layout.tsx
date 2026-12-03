@@ -8,8 +8,8 @@ const geistSans = Geist({ subsets: ["latin"], variable: "--font-geist-sans" });
 const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono" });
 
 export const metadata: Metadata = {
-  title: { default: "Neon Portfolio", template: "%s · Neon Portfolio" },
-  description: "A content-driven portfolio and project archive.",
+  title: { default: "Sarthak Sethi", template: "%s · Sarthak Sethi" },
+  description: "Portfolio and build log of Sarthak Sethi — B.Tech CSE student at IIIT Vadodara.",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {

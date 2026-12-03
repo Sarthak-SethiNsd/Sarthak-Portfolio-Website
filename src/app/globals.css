@@ -605,7 +605,7 @@ button { font: inherit; }
 }
 .cp-difficulty-row {
   display: grid;
-  grid-template-columns: 85px 1fr 30px;
+  grid-template-columns: 102px 1fr 36px;
   align-items: center;
   gap: 10px;
 }
