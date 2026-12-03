@@ -1,28 +1,26 @@
-# Neon Portfolio
+# Sarthak Sethi — Portfolio & Build Log
 
-A production-ready, content-driven personal portfolio and project archive built with Next.js, TypeScript, Tailwind CSS, and Framer Motion. Its visual language is inspired by futuristic dashboard interfaces: deep navy surfaces, cyan and magenta highlights, rounded panels, subtle glow, and a responsive sidebar.
+A content-driven personal portfolio and project archive built with Next.js, TypeScript, and Tailwind CSS. Its visual language uses a **Glacial Cobalt 3D Light** theme: cool tinted blue surfaces, 3D sculpted cards, recessed inset panels, crisp cobalt and burnt-coral accents, and a responsive sidebar.
 
 The site is intentionally designed so routine content updates happen in JSON files, not React components.
 
 ## What is included
 
-- Four primary sections: About, Education & Certifications, Projects, and Competitive Programming
-- Live Competitive Programming dashboard integrating profile data, ratings, solved counts, and contest statistics from Codeforces, LeetCode, and CodeChef
-- A Projects section that is ready to showcase future AI and software projects
-- Automatically discovered project folders and version files
-- Dated project history support with features, stack, lessons, and improvements
-- Local MP4, YouTube, Vimeo, and generic external video support
+- Four primary sections: About, Education & Certifications, Competitive Programming, and Projects
+- Live Competitive Programming dashboard integrating profile data, ratings, solved counts, and contest statistics from Codeforces, LeetCode, CodeChef, and GeeksforGeeks (with a 5-minute refresh cooldown and `/tmp` serverless cache fallback)
+- A Projects section with automatically discovered project folders and dated version histories
+- Support for features, tech stack, improvements, lessons learned, and screenshots per release
+- Local MP4, YouTube, Vimeo, and generic external demo video support
 - Certificate issuer, completion date, credential URL, image, and PDF support
 - Friendly fallback states for missing media, links, and unpublished projects
-- Responsive navigation, keyboard-friendly controls, and reduced-motion support
-- Static generation for fast Vercel deployments
+- Responsive navigation, `:focus-visible` keyboard focus styles, OpenGraph/Twitter metadata, and reduced-motion support
+- Static and SSG generation for fast Vercel deployments
 
 ## Tech stack
 
 - Next.js App Router
 - React and TypeScript
 - Tailwind CSS
-- Framer Motion
 - Lucide icons
 - JSON and local filesystem content
 
@@ -230,6 +228,8 @@ Answer the setup questions, accept the detected Next.js settings, and keep the p
 ## Deployment note
 
 This project reads JSON from the repository during Next.js rendering and static generation. New projects and versions require no React code, but the development server may need a restart after new folders are created. Vercel rebuilds automatically after a GitHub push.
+
+For Competitive Programming refreshes, `FileCPStore` reads `data/details/cp-cache.json` as a seed and automatically falls back to `os.tmpdir()` (`/tmp/cp-cache.json`) when the deployment filesystem is read-only. For cross-instance persistence on Vercel, swap `cpStore` in `src/lib/cp/store.ts` with Vercel KV or Redis.
 
 ## License
 

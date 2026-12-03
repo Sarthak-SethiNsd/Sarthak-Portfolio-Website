@@ -9,7 +9,7 @@ export default async function ProjectsPage() {
 
   return (
     <>
-      <PageIntro description="Products documented as living systems, each iteration, decision, and lesson has a place." eyebrow="Build archive - 03" title="Selected projects" />
+      <PageIntro description="Products documented as living systems, each iteration, decision, and lesson has a place." eyebrow="Build archive · 04" title="Selected projects" />
       {projects.length ? (
         <div className="project-grid">{projects.map((project) => <ProjectCard key={project.slug} project={project} />)}</div>
       ) : (

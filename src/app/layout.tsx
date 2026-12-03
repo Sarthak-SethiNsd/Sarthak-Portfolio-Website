@@ -8,8 +8,21 @@ const geistSans = Geist({ subsets: ["latin"], variable: "--font-geist-sans" });
 const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono" });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://sarthak-portfolio-website-nine.vercel.app"),
   title: { default: "Sarthak Sethi", template: "%s · Sarthak Sethi" },
   description: "Portfolio and build log of Sarthak Sethi — B.Tech CSE student at IIIT Vadodara.",
+  openGraph: {
+    title: "Sarthak Sethi — Portfolio",
+    description: "Portfolio and build log of Sarthak Sethi — B.Tech CSE student at IIIT Vadodara.",
+    type: "website",
+    images: [{ url: "/images/sarthak-photo.jpeg", alt: "Sarthak Sethi" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Sarthak Sethi — Portfolio",
+    description: "Portfolio and build log of Sarthak Sethi — B.Tech CSE student at IIIT Vadodara.",
+    images: ["/images/sarthak-photo.jpeg"],
+  },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {

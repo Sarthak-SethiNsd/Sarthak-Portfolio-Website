@@ -66,6 +66,24 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
           <h1>{project.name}</h1>
 
           <p>{project.overview}</p>
+
+          <div className="project-links" aria-label="Project links">
+            {project.githubUrl ? (
+              <a className="primary-link" href={project.githubUrl} rel="noreferrer" target="_blank">
+                <Github size={18} /> View GitHub repository
+              </a>
+            ) : null}
+
+            {project.liveUrl ? (
+              <a className="primary-link" href={project.liveUrl} rel="noreferrer" target="_blank">
+                <Globe size={18} /> View Live Website
+              </a>
+            ) : null}
+
+            {!project.githubUrl && !project.liveUrl ? (
+              <p className="project-links-unavailable">Project links are not available yet.</p>
+            ) : null}
+          </div>
         </div>
 
         <div className="project-hero-image">
@@ -220,28 +238,6 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
           ) : null}
         </div>
       ) : null}
-
-      <section className="project-links-section" aria-label="Project links">
-        <Panel title="Project links">
-          <div className="project-links">
-            {project.githubUrl ? (
-              <a className="primary-link" href={project.githubUrl} rel="noreferrer" target="_blank">
-                <Github size={18} /> View GitHub repository
-              </a>
-            ) : null}
-
-            {project.liveUrl ? (
-              <a className="primary-link" href={project.liveUrl} rel="noreferrer" target="_blank">
-                <Globe size={18} /> View Live Website
-              </a>
-            ) : null}
-
-            {!project.githubUrl && !project.liveUrl ? (
-              <p className="project-links-unavailable">Project links are not available yet.</p>
-            ) : null}
-          </div>
-        </Panel>
-      </section>
     </div>
   );
 }

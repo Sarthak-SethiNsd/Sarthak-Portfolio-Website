@@ -17,7 +17,7 @@ export default async function CompetitiveProgrammingPage() {
     <>
       <PageIntro
         description="Live coding profiles, ratings, and problem-solving progress."
-        eyebrow="Coding metrics · 04"
+        eyebrow="Coding metrics · 03"
         title="Competitive Programming"
       />
       <CompetitiveProgrammingClient data={data} />

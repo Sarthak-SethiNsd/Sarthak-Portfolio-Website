@@ -43,17 +43,24 @@ export function CompetitiveProgrammingClient({
   const [isRefreshing, setIsRefreshing] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
-  // Initialize cooldown dynamically from the initial fetchedAt timestamp
-  const [cooldownRemainingMs, setCooldownRemainingMs] = useState<number>(() => {
+  // Initialize cooldown on client mount to avoid SSR/client hydration mismatches
+  const [cooldownRemainingMs, setCooldownRemainingMs] = useState<number>(0);
+
+  useEffect(() => {
     const hasErrors = Object.keys(initialData.errors).length > 0;
-    if (!hasErrors && initialData.fetchedAt) {
+    if (hasErrors || !initialData.fetchedAt) return;
+
+    const id = setTimeout(() => {
       const fetchedTime = new Date(initialData.fetchedAt).getTime();
       const elapsed = Date.now() - fetchedTime;
       const COOLDOWN_DURATION = 5 * 60 * 1000;
-      return elapsed < COOLDOWN_DURATION ? COOLDOWN_DURATION - elapsed : 0;
-    }
-    return 0;
-  });
+      setCooldownRemainingMs(
+        elapsed < COOLDOWN_DURATION ? COOLDOWN_DURATION - elapsed : 0,
+      );
+    }, 0);
+
+    return () => clearTimeout(id);
+  }, [initialData.errors, initialData.fetchedAt]);
 
   // Set up timer for cooldown tick
   useEffect(() => {
@@ -197,6 +204,7 @@ export function CompetitiveProgrammingClient({
             <div className="cp-summary-label">Last Synced</div>
             <div
               className="cp-summary-value"
+              suppressHydrationWarning
               style={{
                 fontSize: "14px",
                 marginTop: "4px",
