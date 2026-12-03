@@ -211,15 +211,11 @@ export function CompetitiveProgrammingClient({
                 style={{
                   padding: "6px 12px",
                   fontSize: "12px",
-                  border: "1px solid rgba(69,225,216,.3)",
-                  borderRadius: "6px",
-                  background: "rgba(69,225,216,.04)",
                   cursor: isRefreshing || cooldownRemainingMs > 0 ? "not-allowed" : "pointer",
                   opacity: isRefreshing || cooldownRemainingMs > 0 ? 0.6 : 1,
                   display: "inline-flex",
                   alignItems: "center",
                   gap: "6px",
-                  color: "var(--cyan)",
                   fontFamily: "var(--font-mono)",
                 }}
                 disabled={isRefreshing || cooldownRemainingMs > 0}
@@ -261,14 +257,14 @@ export function CompetitiveProgrammingClient({
               <div
                 style={{
                   fontSize: "11px",
-                  color: "#888",
+                  color: "var(--muted)",
                   marginTop: "8px",
                   fontFamily: "var(--font-mono)",
                   lineHeight: "1.4",
                 }}
               >
                 Data recently refreshed. Retry in{" "}
-                <span style={{ color: "var(--cyan)" }}>
+                <span style={{ color: "var(--cyan)", fontWeight: 600 }}>
                   {formatCooldown(cooldownRemainingMs)}
                 </span>
                 .
@@ -278,7 +274,7 @@ export function CompetitiveProgrammingClient({
               <div
                 style={{
                   fontSize: "11px",
-                  color: "#ff375f",
+                  color: "#be123c",
                   marginTop: "8px",
                   fontFamily: "var(--font-mono)",
                   lineHeight: "1.4",
@@ -392,7 +388,7 @@ export function CompetitiveProgrammingClient({
             </div>
 
             {data.errors.leetcode ? (
-              <div className="fallback-note" style={{ marginBottom: "12px", fontSize: "12px", color: "#ff375f" }}>
+              <div className="fallback-note" style={{ marginBottom: "12px", fontSize: "12px", color: "#be123c" }}>
                 ⚠ {data.errors.leetcode}
               </div>
             ) : null}
@@ -495,7 +491,7 @@ export function CompetitiveProgrammingClient({
             </div>
 
             {data.errors.codeforces ? (
-              <div className="fallback-note" style={{ marginBottom: "12px", fontSize: "12px", color: "#ff375f" }}>
+              <div className="fallback-note" style={{ marginBottom: "12px", fontSize: "12px", color: "#be123c" }}>
                 ⚠ {data.errors.codeforces}
               </div>
             ) : null}
@@ -587,7 +583,7 @@ export function CompetitiveProgrammingClient({
 
 
             {data.errors.codechef ? (
-              <div className="fallback-note" style={{ marginBottom: "12px", fontSize: "12px", color: "#ff375f" }}>
+              <div className="fallback-note" style={{ marginBottom: "12px", fontSize: "12px", color: "#be123c" }}>
                 ⚠ {data.errors.codechef}
               </div>
             ) : null}
@@ -708,7 +704,7 @@ export function CompetitiveProgrammingClient({
             </div>
 
             {data.errors.gfg ? (
-              <div className="fallback-note" style={{ marginBottom: "12px", fontSize: "12px", color: "#ff375f" }}>
+              <div className="fallback-note" style={{ marginBottom: "12px", fontSize: "12px", color: "#be123c" }}>
                 ⚠ {data.errors.gfg}
               </div>
             ) : null}
