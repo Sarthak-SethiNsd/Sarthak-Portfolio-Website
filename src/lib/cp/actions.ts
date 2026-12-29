@@ -66,6 +66,7 @@ export async function refreshCPData(): Promise<RefreshResult> {
     }
 
     revalidatePath("/competitive-programming");
+    revalidatePath("/api/cp-stats");
 
     return {
       success: true,

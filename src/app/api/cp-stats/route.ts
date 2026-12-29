@@ -1,10 +1,10 @@
 import { NextResponse } from "next/server";
 import { getCompetitiveProgrammingData } from "@/lib/cp";
 
-export const revalidate = 1800;
+export const dynamic = "force-dynamic";
 
 export async function GET() {
-  const data = await getCompetitiveProgrammingData();
+  const data = await getCompetitiveProgrammingData(true);
 
   const totalSolved =
     (data.codeforces?.totalSolved ?? 0) +
@@ -80,7 +80,7 @@ export async function GET() {
 
   return NextResponse.json(payload, {
     headers: {
-      "Cache-Control": "public, s-maxage=1800, stale-while-revalidate=86400",
+      "Cache-Control": "no-store, max-age=0",
     },
   });
 }

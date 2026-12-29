@@ -1,5 +1,5 @@
 {
-  "lastSuccessTimestamp": 1798522413091,
+  "lastSuccessTimestamp": 1798541508528,
   "data": {
     "codeforces": {
       "username": "Sarthak_Devil",
@@ -9,18 +9,18 @@
       "highestRank": "newbie",
       "totalSolved": 125,
       "profileUrl": "https://codeforces.com/profile/Sarthak_Devil",
-      "lastUpdated": "2026-12-29T05:33:24.614Z",
+      "lastUpdated": "2026-12-29T10:51:48.007Z",
       "contestsAttended": 14
     },
     "leetcode": {
       "username": "0KVODnQEQ7",
-      "totalSolved": 245,
-      "easySolved": 134,
+      "totalSolved": 246,
+      "easySolved": 135,
       "mediumSolved": 105,
       "hardSolved": 6,
       "contestRating": 1425,
       "profileUrl": "https://leetcode.com/u/0KVODnQEQ7",
-      "lastUpdated": "2026-12-29T05:33:24.691Z",
+      "lastUpdated": "2026-12-29T10:51:47.797Z",
       "contestsAttended": 7
     },
     "codechef": {
@@ -31,7 +31,7 @@
       "globalRank": "40041",
       "totalSolved": 58,
       "profileUrl": "https://www.codechef.com/users/sarthak24sethi",
-      "lastUpdated": "2026-12-29T05:33:24.932Z",
+      "lastUpdated": "2026-12-29T10:51:48.307Z",
       "contestsAttended": 14
     },
     "gfg": {
@@ -52,6 +52,6 @@
       "gfg"
     ],
     "errors": {},
-    "fetchedAt": "2026-12-29T05:33:33.091Z"
+    "fetchedAt": "2026-12-29T10:51:48.528Z"
   }
 }
