@@ -1,5 +1,5 @@
 {
-  "lastSuccessTimestamp": 1791178449342,
+  "lastSuccessTimestamp": 1798522413091,
   "data": {
     "codeforces": {
       "username": "Sarthak_Devil",
@@ -9,40 +9,40 @@
       "highestRank": "newbie",
       "totalSolved": 125,
       "profileUrl": "https://codeforces.com/profile/Sarthak_Devil",
-      "lastUpdated": "2026-10-05T05:34:04.627Z",
+      "lastUpdated": "2026-12-29T05:33:24.614Z",
       "contestsAttended": 14
     },
     "leetcode": {
       "username": "0KVODnQEQ7",
-      "totalSolved": 199,
-      "easySolved": 122,
-      "mediumSolved": 76,
-      "hardSolved": 1,
+      "totalSolved": 245,
+      "easySolved": 134,
+      "mediumSolved": 105,
+      "hardSolved": 6,
       "contestRating": 1425,
       "profileUrl": "https://leetcode.com/u/0KVODnQEQ7",
-      "lastUpdated": "2026-10-05T05:34:04.628Z",
+      "lastUpdated": "2026-12-29T05:33:24.691Z",
       "contestsAttended": 7
     },
     "codechef": {
       "username": "sarthak24sethi",
-      "currentRating": 1406,
+      "currentRating": 1418,
       "highestRating": 1438,
       "stars": "2★",
-      "globalRank": "43547",
+      "globalRank": "40041",
       "totalSolved": 58,
       "profileUrl": "https://www.codechef.com/users/sarthak24sethi",
-      "lastUpdated": "2026-10-05T05:34:04.717Z",
+      "lastUpdated": "2026-12-29T05:33:24.932Z",
       "contestsAttended": 14
     },
     "gfg": {
       "username": "sarthaksmaoj",
       "displayName": "Sarthak Sethi",
-      "totalSolved": 49,
+      "totalSolved": 55,
       "schoolSolved": 0,
       "basicSolved": 9,
-      "easySolved": 16,
-      "mediumSolved": 22,
-      "hardSolved": 2,
+      "easySolved": 17,
+      "mediumSolved": 26,
+      "hardSolved": 3,
       "profileUrl": "https://www.geeksforgeeks.org/profile/sarthaksmaoj"
     },
     "enabledPlatforms": [
@@ -52,6 +52,6 @@
       "gfg"
     ],
     "errors": {},
-    "fetchedAt": "2026-10-05T05:34:09.342Z"
+    "fetchedAt": "2026-12-29T05:33:33.091Z"
   }
 }

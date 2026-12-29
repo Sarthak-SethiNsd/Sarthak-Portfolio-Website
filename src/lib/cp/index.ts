@@ -61,18 +61,18 @@ export async function getCompetitiveProgrammingData(
 ): Promise<CompetitiveProgrammingData> {
   const config = await readConfig();
 
-  // 1. If not bypassing, check if we have cached data in the store
-  if (!bypassCache) {
-    const cached = await cpStore.get();
-    if (cached && cached.data) {
-      // Check if cache is fresh enough (5 minutes)
-      const age = Date.now() - cached.lastSuccessTimestamp;
-      if (age < 5 * 60 * 1000) {
-        return cached.data;
-      }
-      // If cache is stale, fall through to fetch fresh data
+  // 1. Always read existing cache so we can return it if fresh or fall back per platform on errors
+  const cached = await cpStore.get();
+  if (!bypassCache && cached && cached.data) {
+    // Check if cache is fresh enough (5 minutes)
+    const age = Date.now() - cached.lastSuccessTimestamp;
+    if (age < 5 * 60 * 1000) {
+      return cached.data;
     }
+    // If cache is stale, fall through to fetch fresh data
   }
+
+  const previousData = cached?.data ?? null;
 
   const empty: CompetitiveProgrammingData = {
     codeforces: null,
@@ -84,7 +84,7 @@ export async function getCompetitiveProgrammingData(
     fetchedAt: new Date().toISOString(),
   };
 
-  if (!config) return empty;
+  if (!config) return previousData ?? empty;
 
   const { platforms } = config;
 
@@ -109,6 +109,9 @@ export async function getCompetitiveProgrammingData(
             error instanceof Error ? error.message : "Unknown error";
           console.warn(`Codeforces fetch failed: ${message}`);
           result.errors.codeforces = message;
+          if (previousData?.codeforces) {
+            result.codeforces = previousData.codeforces;
+          }
         }),
     );
   }
@@ -124,6 +127,9 @@ export async function getCompetitiveProgrammingData(
             error instanceof Error ? error.message : "Unknown error";
           console.warn(`LeetCode fetch failed: ${message}`);
           result.errors.leetcode = message;
+          if (previousData?.leetcode) {
+            result.leetcode = previousData.leetcode;
+          }
         }),
     );
   }
@@ -139,6 +145,9 @@ export async function getCompetitiveProgrammingData(
             error instanceof Error ? error.message : "Unknown error";
           console.warn(`CodeChef fetch failed: ${message}`);
           result.errors.codechef = message;
+          if (previousData?.codechef) {
+            result.codechef = previousData.codechef;
+          }
         }),
     );
   }
@@ -159,6 +168,9 @@ export async function getCompetitiveProgrammingData(
             error instanceof Error ? error.message : "Unknown error";
           console.warn(`GFG fetch failed: ${message}`);
           result.errors.gfg = message;
+          if (previousData?.gfg) {
+            result.gfg = previousData.gfg;
+          }
         }),
     );
   }

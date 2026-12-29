@@ -3,6 +3,7 @@ import { getCompetitiveProgrammingData } from "@/lib/cp";
 import { CompetitiveProgrammingClient } from "./CompetitiveProgrammingClient";
 
 export const metadata = { title: "Competitive Programming" };
+export const revalidate = 3600;
 
 /**
  * Server component – fetches all competitive programming data on the
