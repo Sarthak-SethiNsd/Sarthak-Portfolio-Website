@@ -5,6 +5,7 @@ import path from "node:path";
 import type {
   AboutData,
   CertificateData,
+  ExperienceData,
   Project,
   ProjectVersion,
 } from "@/lib/types";
@@ -33,6 +34,16 @@ export async function getCertificates(): Promise<CertificateData> {
     )) ?? {
       skills: {},
       certificates: [],
+    }
+  );
+}
+
+export async function getExperiences(): Promise<ExperienceData> {
+  return (
+    (await readJson<ExperienceData>(
+      path.join(dataRoot, "details", "experience.json")
+    )) ?? {
+      experiences: [],
     }
   );
 }

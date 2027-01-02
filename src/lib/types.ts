@@ -65,3 +65,44 @@ export interface ProjectVersion {
   alt?: string;
 }[];
 }
+
+export type ExperienceCategory =
+  | "professional"
+  | "campus-community"
+  | "hackathons"
+  | "technical-activities";
+
+export type ExperienceStatus = "current" | "completed";
+
+export interface ExperienceLink {
+  label: string;
+  url: string;
+}
+
+export interface ExperienceImage {
+  src: string;
+  alt: string;
+}
+
+export interface ExperienceEntry {
+  id: string;
+  organization: string;
+  role: string;
+  category: ExperienceCategory;
+  startDate?: string;
+  endDate?: string;
+  status: ExperienceStatus;
+  description: string;
+  responsibilities?: string[];
+  technologies?: string[];
+  images?: ExperienceImage[];
+  certificateUrl?: string;
+  links?: ExperienceLink[];
+  problemStatement?: string;
+  teamDetails?: string;
+  result?: string;
+}
+
+export interface ExperienceData {
+  experiences: ExperienceEntry[];
+}

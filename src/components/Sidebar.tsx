@@ -8,6 +8,7 @@ const links = [
   { href: "/education-certifications", label: "Education & Certifications", short: "02" },
   { href: "/competitive-programming", label: "Competitive Programming", short: "03" },
   { href: "/projects", label: "Projects", short: "04" },
+  { href: "/experience", label: "Experience", short: "05" },
 ] as const;
 
 export function Sidebar() {
